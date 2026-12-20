@@ -1,13 +1,13 @@
-# 🧱 Java Building Blocks: Comments, Structure, Types, Operators & Arrays
+# 🧱 Java Building Blocks: Comments, Structure, Types, Operators, Arrays & Classpath Mechanics
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=2800&pause=1000&color=64748B&center=true&vCenter=true&width=780&lines=Comments+%7C+Packages+%7C+Classes+%7C+Entry+Points;Primitives+%26+References+%E2%80%94+Containers+of+Meaning;Operators+%2C+Conditionals+%26+Contiguous+Arrays" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=2800&pause=1000&color=64748B&center=true&vCenter=true&width=780&lines=HelloWorld+%E2%86%92+javac+%E2%86%92+Bytecode+%E2%86%92+JVM+Execution;Separate+src%2F+%26+out%2F+%7C+CLASSPATH+Resolution;Comments+%7C+Types+%7C+Operators+%7C+Contiguous+Arrays" alt="Typing SVG" />
 </p>
 
-> **Title:** Java Building Blocks: Comments, Structure, Types, Operators & Arrays  
+> **Title:** Java Building Blocks: Comments, Structure, Types, Operators, Arrays & Classpath Mechanics  
 > **Index:** `01` (source transcript labeled `02_java_building_blocks.md`)  
-> **Subject:** Java Comments, Packages & File Structure, Classes & Entry Points, Data Types, Basic & Advanced Operators, Arrays & 2D Grids  
-> **Essence:** *Discipline in small containers—names, types, boundaries, and operators—is what keeps large software from collapsing into noise.*
+> **Subject:** `HelloWorld` & JVM Compilation/Execution, Separate `src/`/`out/` Builds & `CLASSPATH`, Comments, Packages & File Structure, Classes & Entry Points, Data Types, Basic & Advanced Operators, Arrays & 2D Grids  
+> **Essence:** *Discipline in small containers—names, types, boundaries, operators, and classpaths—is what keeps large software from collapsing into noise.*
 
 ![Index](https://img.shields.io/badge/Index-01-0F172A?style=for-the-badge)
 ![Language](https://img.shields.io/badge/Language-Java-ED8B00?style=for-the-badge)
@@ -18,17 +18,174 @@
 
 ## 🧭 Table of Contents
 
-1. [Comments: The Silent Dialogue Behind the Code](#1-comments-the-silent-dialogue-behind-the-code)
-2. [Code Structure: Packages, Files, Classes, Imports & `main`](#2-code-structure-packages-files-classes-imports--main)
-3. [Data Types: Containers of Range, Precision & Address](#3-data-types-containers-of-range-precision--address)
-4. [Basic Operators: Arithmetic, Relational & Logical Algebra](#4-basic-operators-arithmetic-relational--logical-algebra)
-5. [Advanced Operators: Assignment, Unary, Ternary & Bitwise/Shift](#5-advanced-operators-assignment-unary-ternary--bitwiseshift)
-6. [Arrays: Contiguous Memory, Indexing & 2D Grids](#6-arrays-contiguous-memory-indexing--2d-grids)
-7. [Quick-Refresh Cheat Sheet](#7-quick-refresh-cheat-sheet)
+1. [`HelloWorld.java`: Compilation, Execution & The Java Mechanism](#1-helloworldjava-compilation-execution--the-java-mechanism)
+2. [Separate `src/` & `out/` Compilation and `CLASSPATH` Resolution](#2-separate-src--out-compilation-and-classpath-resolution)
+3. [Comments: The Silent Dialogue Behind the Code](#3-comments-the-silent-dialogue-behind-the-code)
+4. [Code Structure: Packages, Files, Classes, Imports & `main`](#4-code-structure-packages-files-classes-imports--main)
+5. [Data Types: Containers of Range, Precision & Address](#5-data-types-containers-of-range-precision--address)
+6. [Basic Operators: Arithmetic, Relational & Logical Algebra](#6-basic-operators-arithmetic-relational--logical-algebra)
+7. [Advanced Operators: Assignment, Unary, Ternary & Bitwise/Shift](#7-advanced-operators-assignment-unary-ternary--bitwiseshift)
+8. [Arrays: Contiguous Memory, Indexing & 2D Grids](#8-arrays-contiguous-memory-indexing--2d-grids)
+9. [Quick-Refresh Cheat Sheet](#9-quick-refresh-cheat-sheet)
 
 ---
 
-## 1. Comments: The Silent Dialogue Behind the Code
+## 1. `HelloWorld.java`: Compilation, Execution & The Java Mechanism
+
+Before an abstract machine can translate anything, a human writes a small ritual to prove the toolchain breathes.
+
+```java
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+```
+
+### Step-by-Step Commands
+```bash
+# 1. Compile Java source into bytecode (creates HelloWorld.class)
+javac HelloWorld.java
+
+# 2. Run the compiled class on the JVM (note: NO .class extension)
+java HelloWorld
+```
+
+### How Java Compiles and Runs It (In Depth)
+Java does **not** compile directly to x86 or ARM machine code ahead of time like classic C. Instead, it splits translation into two stages so the same compiled binary can run on any OS with a compatible JVM:
+
+1. **Source → Bytecode (`javac`):** The Java compiler parses `HelloWorld.java`, checks syntax and strong types, resolves imports, and emits platform-neutral bytecode in `HelloWorld.class`.
+2. **Class Loading & Verification (JVM):** When you run `java HelloWorld`, the JVM's **Class Loader** locates `HelloWorld.class` on the classpath, the **Bytecode Verifier** checks stack/type safety (preventing malformed or hostile instructions from corrupting memory), and class metadata is prepared.
+3. **Interpretation & JIT Compilation (JVM):** The **Interpreter** executes bytecode immediately while profiling hot paths. Once a method crosses execution thresholds, the **Just-In-Time (JIT)** compiler compiles hot bytecode into native machine code for the host CPU.
+4. **Memory Management (GC):** The **Garbage Collector** tracks object reachability on the heap and reclaims unused objects automatically.
+
+```mermaid
+flowchart LR
+    A["HelloWorld.java\n(Source)"] -->|javac| B["HelloWorld.class\n(Bytecode)"]
+    B --> C["Class Loader &\nBytecode Verifier"]
+    C --> D["Interpreter &\nJIT Compiler"]
+    D --> E["Native Machine Code\n(macOS / Linux / Windows)"]
+    D -.->|Reclaims heap| F["Garbage Collector"]
+```
+
+```text
+  [ .java ]  --->  javac (frontend)  --->  [ .class / bytecode ]
+                                                 |
+         +---------------------------------------+
+         v
+  [ JVM: Loader -> Verifier -> JIT + GC ]  --->  CPU instructions
+```
+
+> **Key Insight:** `javac` produces **portable form** (`.class` bytecode); the JVM supplies the **host-specific matter** (native execution, verification, and garbage collection).
+
+---
+
+## 2. Separate `src/` & `out/` Compilation and `CLASSPATH` Resolution
+
+In real projects, mixing `.java` source files and `.class` binaries in the same folder quickly becomes unmanageable. Separating source (`src/`) and compiled output (`out/`) keeps version control clean and mirrors how build tools like Maven and Gradle organize code.
+
+### Project Directory Layout
+```text
+java-classpath-demo/
+├── src/
+│   └── com/
+│       └── example/
+│           └── demo/
+│               ├── Greeter.java
+│               └── AppRunner.java
+└── out/
+```
+
+### `src/com/example/demo/Greeter.java`
+```java
+package com.example.demo;
+
+public class Greeter {
+    private final String recipient;
+
+    public Greeter(String recipient) {
+        this.recipient = recipient;
+    }
+
+    public String message() {
+        return "Greetings from separate-class land, " + recipient + "!";
+    }
+}
+```
+
+### `src/com/example/demo/AppRunner.java`
+```java
+package com.example.demo;
+
+public class AppRunner {
+    public static void main(String[] args) {
+        Greeter greeter = new Greeter("Saurabh");
+        System.out.println(greeter.message());
+    }
+}
+```
+
+### Compile Into the Separate Output Directory
+From inside `java-classpath-demo/`:
+
+```bash
+javac -d out src/com/example/demo/Greeter.java src/com/example/demo/AppRunner.java
+```
+
+The `-d out` flag tells `javac` to place compiled `.class` files under `out/`, automatically creating directories matching the package name:
+
+```text
+out/
+└── com/
+    └── example/
+        └── demo/
+            ├── Greeter.class
+            └── AppRunner.class
+```
+
+### Why a Direct Run Fails
+If you try to run the class directly without telling the JVM where `out/` lives:
+
+```bash
+java com.example.demo.AppRunner
+# Error: Could not find or load main class com.example.demo.AppRunner
+# Caused by: java.lang.ClassNotFoundException: com.example.demo.AppRunner
+```
+
+**Why it happens:** When neither `-cp` / `--class-path` nor `CLASSPATH` is set, the JVM defaults to searching only the **current directory (`.`)**. Because `AppRunner.class` lives inside `out/com/example/demo/`, the class loader cannot find it.
+
+### Resolving It by Exporting `CLASSPATH` to the System Environment
+
+#### macOS / Linux (`zsh` / `bash`)
+```bash
+cd /path/to/java-classpath-demo
+export CLASSPATH="$PWD/out"
+java com.example.demo.AppRunner
+```
+
+To persist it across terminal sessions (for example, in `~/.zshrc`):
+```bash
+echo 'export CLASSPATH="$CLASSPATH:$HOME/path/to/java-classpath-demo/out"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+#### Windows (PowerShell / CMD)
+```powershell
+# PowerShell (current session)
+$env:CLASSPATH = "$PWD\out"
+java com.example.demo.AppRunner
+```
+```cmd
+:: CMD (current session)
+set CLASSPATH=%CD%\out
+java com.example.demo.AppRunner
+```
+
+> **Operational Caveat:** Exporting a global `CLASSPATH` can cause class-version conflicts when switching across multiple projects. For isolated runs, `java -cp out com.example.demo.AppRunner` is safer—and you can run `unset CLASSPATH` if a stray export shadows another project.
+
+---
+
+## 3. Comments: The Silent Dialogue Behind the Code
 
 Before syntax can persuade a compiler, humans have to negotiate meaning. Early machine and assembly listings left programmers drowning in raw addresses and register tricks; comments emerged as the non-executed margin notes that preserve *intent* across time, maintainers, and teams.
 
@@ -66,7 +223,7 @@ public int square(int number) {
 
 ---
 
-## 2. Code Structure: Packages, Files, Classes, Imports & `main`
+## 4. Code Structure: Packages, Files, Classes, Imports & `main`
 
 Flat folders of source files fail the moment two developers invent a `Book` or `User` class. Java enforces spatial order through **packages** and file-naming conventions.
 
@@ -136,7 +293,7 @@ class Main {
 
 ---
 
-## 3. Data Types: Containers of Range, Precision & Address
+## 5. Data Types: Containers of Range, Precision & Address
 
 The transcript uses a wonderfully grounded metaphor: **data types are containers**. You wouldn't pour soup into a shopping bag or groceries into a drinking glass. A type fixes size, range, default semantics, and legal operations.
 
@@ -170,7 +327,7 @@ Java divides types into **primitive data types** (fixed size, immutable default 
 
 ---
 
-## 4. Basic Operators: Arithmetic, Relational & Logical Algebra
+## 6. Basic Operators: Arithmetic, Relational & Logical Algebra
 
 Operators are symbolic instructions telling the compiler to compute, compare, or combine values.
 
@@ -190,7 +347,7 @@ Operators are symbolic instructions telling the compiler to compute, compare, or
 
 ---
 
-## 5. Advanced Operators: Assignment, Unary, Ternary & Bitwise/Shift
+## 7. Advanced Operators: Assignment, Unary, Ternary & Bitwise/Shift
 
 Beyond basic math and comparisons, Java provides shorthand and low-level operators for compact state updates and hardware-adjacent work.
 
@@ -208,7 +365,7 @@ Beyond basic math and comparisons, Java provides shorthand and low-level operato
 
 ---
 
-## 6. Arrays: Contiguous Memory, Indexing & 2D Grids
+## 8. Arrays: Contiguous Memory, Indexing & 2D Grids
 
 An **array** stores multiple elements of the **same type** in contiguous-style indexed positions, accessed via `0`-based indices inside `[]`. Arrays can hold primitives (`int`, `char`, `boolean`) or reference types.
 
@@ -265,10 +422,12 @@ for (int i = 0; i < matrix.length; i++) {
 
 ---
 
-## 7. Quick-Refresh Cheat Sheet
+## 9. Quick-Refresh Cheat Sheet
 
 | Concept | Modern Tech / Syntax | Philosophical Anchor | One-Line Memory Hook |
 | :--- | :--- | :--- | :--- |
+| **`HelloWorld` & JVM** | `javac`, `.class`, Loader, Verifier, JIT, GC | Form vs. Matter | Compile to bytecode once; the JVM turns hot paths native. |
+| **Separate `src/` & `out/`** | `javac -d out`, `export CLASSPATH=...` | Civic Order | Separate sources from binaries and point the JVM to `out`. |
 | **Comments** | `//`, `/* */`, `/** @param */` | *Episteme* vs. *Techne* | Explain *why*, never parrot *what*. |
 | **Structure** | `package`, `import`, `class`, `main` | Spatial Order | Folders mirror namespaces; `main` starts the walk. |
 | **Data Types** | `int`, `double`, `boolean`, `String`, `enum` | Form & Matter | Match the container to range, nullability, and precision. |
