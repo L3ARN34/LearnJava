@@ -5,11 +5,11 @@
 </p>
 
 > **Title:** Java Building Blocks: Comments, Structure, Types, Operators, Arrays & Classpath Mechanics  
-> **Index:** `01` (source transcript labeled `02_java_building_blocks.md`)  
+> **Index:** `02` (source transcript labeled `02_java_building_blocks.md`)  
 > **Subject:** `HelloWorld` & JVM Compilation/Execution, Separate `src/`/`out/` Builds & `CLASSPATH`, Comments, Packages & File Structure, Classes & Entry Points, Data Types, Basic & Advanced Operators, Arrays & 2D Grids  
 > **Essence:** *Discipline in small containers—names, types, boundaries, operators, and classpaths—is what keeps large software from collapsing into noise.*
 
-![Index](https://img.shields.io/badge/Index-01-0F172A?style=for-the-badge)
+![Index](https://img.shields.io/badge/Index-02-0F172A?style=for-the-badge)
 ![Language](https://img.shields.io/badge/Language-Java-ED8B00?style=for-the-badge)
 ![Philosophy](https://img.shields.io/badge/Lens-Greek%20Philosophy-7C3AED?style=for-the-badge)
 ![Format](https://img.shields.io/badge/Format-GFM-059669?style=for-the-badge)

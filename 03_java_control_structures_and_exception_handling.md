@@ -1,15 +1,15 @@
 # 🧭 Java Control Structures & Exception Handling: Steering Flow and Surviving Chaos
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=1000&color=64748B&center=true&vCenter=true&width=820&lines=Decisions+%E2%86%92+Loops+%E2%86%92+Strings+%E2%86%92+Packages+%E2%86%92+Methods+%E2%86%92+Exceptions;Stoic+Resilience+in+Bytecode%3A+Anticipate+Failure%2C+Preserve+Order;From+for%2Fwhile%2Ffor-each+to+Throwable%2C+throw%2Fthrows+%26+Custom+Exceptions" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=2800&pause=1000&color=64748B&center=true&vCenter=true&width=780&lines=Branch+Ask+Loop+Recover+%E2%86%92+Order+In+Bytecode;From+Raw+Jumps+to+Structured+Flow+%7C+Stoic+Fault+Handling;Conditionals+%7C+Loops+%7C+Strings+%7C+Packages+%7C+Methods+%7C+Exceptions" alt="Typing SVG" />
 </p>
 
 > **Title:** Java Control Structures & Exception Handling: Steering Flow and Surviving Chaos  
-> **Index:** `01` (source transcript labeled `03_java_control_structures_and_exception_handling.md`)  
-> **Subject:** Conditional Statements, Loops (`for`, `while`, `do-while`, Enhanced `for-each`), Strings & Immutability, Packages & Imports, Functions vs. Methods, Necessity of Exception Handling, `Throwable` Hierarchy (`Error` vs. `Exception`), Checked vs. Unchecked Exceptions, `throw` & `throws`, `finally` & `try-with-resources`, Custom Exception Classes  
-> **Essence:** *Control structures give a program judgment and rhythm; exception handling gives it Stoic composure when reality refuses to obey.*
+> **Index:** `03`  
+> **Subject:** Conditional Statements, Loops (`for`, `for-each`, `while`, `do-while`), `break` & `continue`, Strings & Immutability, Packages & Imports, Functions vs. Methods & Overloading, Exception Handling, `Throwable` (`Error` vs. `Exception`), Checked vs. Unchecked Exceptions, `throw` & `throws`, `finally` & `try-with-resources`, Custom Exceptions  
+> **Essence:** *Control structures give a program **judgment and rhythm**; exception handling gives it **Stoic composure** when reality refuses to obey.*
 
-![Index](https://img.shields.io/badge/Index-01-0F172A?style=for-the-badge)
+![Index](https://img.shields.io/badge/Index-03-0F172A?style=for-the-badge)
 ![Language](https://img.shields.io/badge/Language-Java-ED8B00?style=for-the-badge)
 ![Philosophy](https://img.shields.io/badge/Lens-Greek%20Philosophy-7C3AED?style=for-the-badge)
 ![Format](https://img.shields.io/badge/Format-GFM-059669?style=for-the-badge)
@@ -18,470 +18,418 @@
 
 ## 🧭 Table of Contents
 
-1. [Conditional Statements: Encoding Questions Into Execution](#1-conditional-statements-encoding-questions-into-execution)
-2. [Loops & Flow Jumps: `for`, `while`, `do-while` & Enhanced `for-each`](#2-loops--flow-jumps-for-while-do-while--enhanced-for-each)
-3. [Strings: Necklaces of Immutable Beads](#3-strings-necklaces-of-immutable-beads)
-4. [Packages & Imports: The Record Office of Namespaces](#4-packages--imports-the-record-office-of-namespaces)
-5. [Functions, Methods, Scope & Overloading](#5-functions-methods-scope--overloading)
-6. [The Necessity of Exception Handling: Why Programs Cannot Assume Perfection](#6-the-necessity-of-exception-handling-why-programs-cannot-assume-perfection)
-7. [Types of Errors & Exceptions in Depth (With Hierarchy Chart)](#7-types-of-errors--exceptions-in-depth-with-hierarchy-chart)
-8. [Checked vs. Unchecked Exceptions: Compile-Time Contracts vs. Runtime Alarms](#8-checked-vs-unchecked-exceptions-compile-time-contracts-vs-runtime-alarms)
-9. [Handling Exceptions With `throw` and `throws` (Plus Multiple `catch`)](#9-handling-exceptions-with-throw-and-throws-plus-multiple-catch)
-10. [The `finally` Block & `try-with-resources`: Guaranteed Cleanup Without Traps](#10-the-finally-block--try-with-resources-guaranteed-cleanup-without-traps)
-11. [Creating and Implementing Your Own Custom Exception Class](#11-creating-and-implementing-your-own-custom-exception-class)
-12. [Quick-Refresh Cheat Sheet](#12-quick-refresh-cheat-sheet)
+- [Deliverables Metadata](#deliverables-metadata)
+- [Greek Philosophy as a Control & Recovery Pass](#greek-philosophy-as-a-control--recovery-pass)
+- [Conditional Statements: Encoding Questions Into Execution](#conditional-statements-encoding-questions-into-execution)
+- [Loops & Flow Jumps: `for`, `while`, `do-while` & Enhanced `for-each`](#loops--flow-jumps-for-while-do-while--enhanced-for-each)
+- [Strings: Necklaces of Immutable Beads](#strings-necklaces-of-immutable-beads)
+- [Packages & Imports: The Record Office of Namespaces](#packages--imports-the-record-office-of-namespaces)
+- [Functions, Methods, Scope & Overloading](#functions-methods-scope--overloading)
+- [The Necessity of Exception Handling: Why Programs Cannot Assume Perfection](#the-necessity-of-exception-handling-why-programs-cannot-assume-perfection)
+- [Types of Errors & Exceptions in Depth (With Hierarchy Chart)](#types-of-errors--exceptions-in-depth-with-hierarchy-chart)
+- [Checked vs. Unchecked Exceptions: Compile-Time Contracts vs. Runtime Alarms](#checked-vs-unchecked-exceptions-compile-time-contracts-vs-runtime-alarms)
+- [Handling Exceptions With `throw` and `throws` (Plus Multiple `catch`)](#handling-exceptions-with-throw-and-throws-plus-multiple-catch)
+- [The `finally` Block & `try-with-resources`: Guaranteed Cleanup Without Traps](#the-finally-block--try-with-resources-guaranteed-cleanup-without-traps)
+- [Creating and Implementing Your Own Custom Exception Class](#creating-and-implementing-your-own-custom-exception-class)
+- [Quick-Refresh Cheat Sheet](#quick-refresh-cheat-sheet)
+
+## Deliverables Metadata
+
+1. **Short & Professional File Subject:** `java_control_structures_and_exceptions` (saved as `01_java_control_structures_and_exceptions.md`)
+2. **Professional Commit Message:** `docs(java): add 01_java_control_structures_and_exceptions field monograph`
 
 ---
 
-## 1. Conditional Statements: Encoding Questions Into Execution
+## Greek Philosophy as a Control & Recovery Pass
 
-Straight-line code is a monologue; conditional statements turn a program into an interrogator. Early assembly programs relied on manual comparison flags and raw conditional jumps (`JMP` variants) that quickly turned sprawling logic into spaghetti. High-level conditionals—`if`, `if-else`, `else-if`, and `switch`—express branching intent directly, making invariants readable and auditable.
+Before structured control flow and typed exceptions, early machine and assembly programming relied on raw status flags and unconditional jumps. A single miscalculated branch could send execution into alien memory or corrupt state silently. Java's control structures and exception model—grounded in `03_java_control_structures_and_exception_handling.md`—turn execution into a disciplined dialogue with reality.
 
-### Mechanics & Variants
-* **`if`**: Evaluates a boolean predicate; executes its block only when `true` (e.g., checking `number > 5` when `number = 10`).
-* **`if-else`**: Supplies a binary fork—one branch for `true`, an explicit fallback for `false` (e.g., `number = 3` falls into `else`).
-* **`else-if` chains**: Evaluates mutually ordered conditions sequentially until one succeeds or a final `else` catches the remainder (e.g., `number = 5` matches the second branch).
-* **`switch`**: Dispatches a single variable across discrete constants (`day = 3` $\rightarrow$ Wednesday), using a **`default`** case as a defensive fallback (e.g., `"weekend"`).
-* **Nested conditionals**: Places conditional checks inside other checks for hierarchical policy (e.g., `age >= 18` guarding an inner `age >= 65` check).
+- **Socratic Questioning (*Elenchus*):** Every `if`, `else-if`, and `switch` tests a premise against runtime state before committing to an action.
+- **Aristotle's *Techne* & *Episteme*:** Loops embody measured craft (*techne*); understanding termination invariants and edge cases is *episteme*.
+- **Heraclitus's Flux:** Inputs, files, networks, and databases change mid-flight; immutable `String` values keep shared text stable across that flux.
+- **Stoic Resilience (*Prohairesis*):** You cannot always prevent an I/O failure, but you can govern how state is reported, rolled back, and cleaned up.
 
 ```mermaid
-flowchart TD
-    START["Evaluate Condition"] --> IF{"if (age >= 18)"}
-    IF -- "true" --> ADULT["Print: you are an adult"]
-    ADULT --> SENIOR{"if (age >= 65)"}
-    SENIOR -- "true" --> SEN_MSG["Print: you are a senior citizen"]
-    SENIOR -- "false" --> DONE1["Continue"]
-    IF -- "false" --> MINOR["Print: you are a minor"]
+timeline
+    title Core Topics Covered in the Source Document
+    Flow Control : Conditionals (if, if-else, else-if, switch) : Loops (for, for-each, while, do-while), break, continue
+    Text & Scope : Strings & immutability : Packages & imports, functions vs methods, overloading
+    Fault Model : Necessity of exception handling : Throwable -> Error vs Exception, checked vs unchecked
+    Recovery : throw vs throws, multiple catch : finally traps, try-with-resources, custom exceptions
 ```
 
+> **Key Insight:** Control flow decides *which path* executes; exception handling decides *what survives* when the path collapses.
+
+> **Fun Fact:** Edsger Dijkstra's famous 1968 letter *"Go To Statement Considered Harmful"* helped cement structured branching and looping as the default grammar of modern programming—though developers still argue about early `return`s over coffee.
+
+---
+
+## Conditional Statements: Encoding Questions Into Execution
+
+### What It Is & How It Works Under the Hood
+Conditional statements evaluate boolean expressions or discrete selectors to choose among execution paths:
+- **`if`:** Runs its body only when the condition is `true` (e.g., `number > 5`).
+- **`if-else`:** Provides a binary fork—one branch for `true`, an explicit fallback for `false`.
+- **`else-if` chains:** Evaluates mutually ordered conditions sequentially until one matches or a trailing `else` catches the rest.
+- **`switch`:** Dispatches a single value across constant `case` labels, using `default` for unmatched inputs.
+- **Nested conditionals:** Places conditional checks inside other checks for hierarchical rules (e.g., `age >= 18` guarding an inner `age >= 65` check).
+
+### Simple Example & Explanation
 ```java
 int day = 3;
 switch (day) {
-    case 1:
-        System.out.println("Monday");
-        break;
-    case 2:
-        System.out.println("Tuesday");
-        break;
-    case 3:
-        System.out.println("Wednesday");
-        break;
-    default:
-        System.out.println("weekend");
-        break;
+    case 1 -> System.out.println("Monday");
+    case 2 -> System.out.println("Tuesday");
+    case 3 -> System.out.println("Wednesday");
+    default -> System.out.println("weekend");
 }
 ```
+`day` equals `3`, so the `switch` selects `case 3`, prints `"Wednesday"`, and leaves all other branches untouched without mutating `day`.
 
-### Trade-Offs, Failure Modes & Gotchas
-* **Missing `break` in classic `switch`:** Causes unintended fall-through into subsequent cases.
-* **Deeply nested `if` pyramids:** Signal either missing guard clauses or overly tangled domain rules.
-* **Omitting `default`:** Leaves silent gaps when unexpected inputs slip past upstream validation.
+### When to Choose, When to Avoid & Adjacent Layers
+Use `if`/`else-if` for ranges and compound predicates; use `switch` for discrete enums, codes, or constants. Avoid deep nested `if` pyramids when guard clauses or early returns flatten the logic. At adjacent layers, conditionals sit at API boundaries, validation filters, and domain policy checks.
 
-> **Greek Philosophy Lens — Socratic Questioning (*Elenchus*):** Every `if` is a miniature Socratic inquiry—testing a premise against runtime state before committing to an action.
+> **Fun Fact:** Forgetting a `break` in a classic fall-through `switch` is the software equivalent of ordering soup and accidentally receiving the entire tasting menu.
 
----
-
-## 2. Loops & Flow Jumps: `for`, `while`, `do-while` & Enhanced `for-each`
-
-Printing numbers from `1` to `10` with ten `System.out.println` calls is a tax on sanity. Loops amortize repetition across a condition, turning fixed or open-ended work into compact, maintainable structures.
-
-### 2.1 The `for` Loop (Known Number of Iterations)
-Use the classic `for` loop when you know **how many times** you want to repeat an action. It packs **initialization**, **condition**, and **update** into one header.
-
-```java
-for (int i = 1; i <= 5; i++) {
-    System.out.println("Count: " + i);
-}
-// Output: Count: 1, 2, 3, 4, 5
-```
-
-### 2.2 The Enhanced `for` Loop / `for-each` (Reading Every Element)
-Introduced to eliminate index boilerplate, the enhanced `for` loop walks cleanly through arrays and collections (`Iterable`) from start to finish. Use it when you need **every element** and do not need the index number.
-
-```java
-String[] languages = {"Java", "Python", "C++"};
-
-for (String lang : languages) {
-    System.out.println("Language: " + lang);
-}
-// Output: Language: Java, Python, C++
-```
-
-> **Gotcha:** Inside an enhanced `for-each` loop, you cannot reassign the array slot via the loop variable (`lang = "Go"` only changes the local reference), and you do not have direct access to the current index.
-
-### 2.3 The `while` Loop (Condition-Driven, Pre-Test)
-Use `while` when you do **not** know the iteration count ahead of time. Java evaluates the condition **before** entering the loop—so if the condition starts as `false`, the body runs **0 times**.
-
-```java
-int count = 1;
-while (count <= 3) {
-    System.out.println("while pass: " + count);
-    count++;
-}
-// Output: while pass: 1, 2, 3
-```
-
-### 2.4 The `do-while` Loop (Condition-Driven, Post-Test)
-Similar to `while`, except the condition is checked **after** the loop body. This guarantees **at least 1 execution**, making it ideal for interactive prompts or menu loops.
-
-```java
-int num = 10;
-do {
-    System.out.println("do-while runs at least once! num = " + num);
-    num++;
-} while (num <= 5);
-// Output: do-while runs at least once! num = 10
-```
-
-### 2.5 Nested Loops, `break` & `continue`
-* **Nested loops:** Walk multidimensional structures such as matrices or multiplication tables (`i` outer rows, `j` inner columns).
-* **`break`:** Terminates the enclosing loop immediately upon a trigger (e.g., stopping at the first number greater than `5`).
-* **`continue`:** Skips the remainder of the current iteration and jumps straight to the next pass (e.g., skipping `5` while printing `1..10`).
-
-### Loop Comparison Matrix
-
-| Loop / Control | Test Timing | Guaranteed Runs | Best Used When | Failure Mode / Gotcha |
-| :--- | :--- | :--- | :--- | :--- |
-| **`for`** | Pre-test | `0` | Iteration count or index is known | Off-by-one bounds (`<=` vs. `<`) |
-| **Enhanced `for-each`** | Pre-test | `0` | Reading every item in an array/collection | Cannot modify array slot or see index |
-| **`while`** | Pre-test | `0` | Stopping condition is event/state-driven | Infinite loop if state never updates |
-| **`do-while`** | Post-test | `1` | Prompts/menus needing one guaranteed run | Unexpected extra pass on invalid state |
-| **`break`** | N/A (jump) | N/A | Early search termination | Hidden exit paths in long loop bodies |
-| **`continue`** | N/A (jump) | N/A | Skipping specific iterations | Skipping counter increment in `while` |
-
-> **Fun Fact:** Most production "hangs" blamed on slow networks are just a `while` loop whose exit condition was subtly mutated—or never mutated at all.
+> **How to Remember:** **Questions fork the road; `default` is the safety shoulder.**
 
 ---
 
-## 3. Strings: Necklaces of Immutable Beads
+## Loops & Flow Jumps: `for`, `while`, `do-while` & Enhanced `for-each`
 
-A `String` behaves like a **bead necklace**: spaces and punctuation are beads too, and `"Hello, World!"` holds 13 characters. Yet Java strings carry a defining architectural constraint: **immutability**. Once constructed, a `String` cannot be mutated in place; operations that appear to alter it produce a new `String`.
-
-### Core Operations & Creation
-* **Creation:** String literals (`"Hello, World!"`) or explicit instantiation (`new String("Hello, World!")`).
-* **Inspection:** `length()` counts all characters including spaces (`"Java Programming"` $\rightarrow$ `16`); `charAt(0)` fetches the zero-indexed character.
-* **Equality:** `equals(...)` compares character content case-sensitively (`"Hello".equals("Hello")` is `true`; `"Hello".equals("World")` is `false`).
-* **Composition & Slicing:** `+` or `concat(...)` joins strings; `substring(5, 16)` extracts `"Programming"` (end index exclusive); `split(",")` tokenizes into an array; `String.join(", ", parts)` reassembles with a delimiter.
-* **Normalization:** `toUpperCase()`, `toLowerCase()`, `trim()` / `strip()` (removes leading/trailing whitespace), and `replace(...)`.
-
-```java
-String raw = "  apple,banana,cherry  ";
-String[] fruits = raw.trim().split(",");
-String joined = String.join(", ", fruits).toUpperCase(); // "APPLE, BANANA, CHERRY"
-```
-
-### Gotchas
-* **Reference vs. value equality:** Using `==` checks memory identity; always use `equals(...)` (or `equalsIgnoreCase(...)`) to compare text content.
-* **Repeated concatenation in hot loops:** Because immutability allocates new strings, heavy accumulation benefits from `StringBuilder` or `String.join` rather than naive `+=` chains.
-
-> **Key Insight:** Immutability turns shared text into safe currency—no caller can silently corrupt another caller's string behind its back.
-
----
-
-## 4. Packages & Imports: The Record Office of Namespaces
-
-Picture a municipal archive where every clerk dumps contracts into one cardboard box. Packages are Java's labeled cabinets: they group related classes and interfaces, prevent name collisions, and participate in access control (public vs. package-level visibility).
-
-### Naming & Import Discipline
-* **Declaration:** Place `package com.example;` (or `package shapes;`) at the top of the file, using **reverse domain names** for global uniqueness.
-* **Imports:** Bring external types into scope with `import shapes.Circle;` or wildcard `import shapes.*;`.
-* **Hygiene:** Prefer explicit imports over wildcards, group logically, and prune unused imports so dependencies remain legible.
-
-### Standard Packages Highlighted in the Source
-| Package | Auto-Imported? | Key Types Mentioned | Primary Domain |
-| :--- | :--- | :--- | :--- |
-| `java.lang` | Yes | `String`, `Math`, `System` | Core language, math, I/O & environment |
-| `java.util` | No | `ArrayList`, `HashMap`, `Date` | Collections, data structures, utilities |
-| `java.io` | No | `File`, `InputStream`, `OutputStream`, `BufferedReader` | Byte/character streams and file handling |
-| `java.net` | No | `Socket`, `URL` | Networking and web resource access |
-| `java.sql` | No | `Connection`, `Statement` | Database connectivity and SQL execution |
-| `java.time` | No | `LocalDate`, `LocalTime` | Modern date and time modeling |
-
----
-
-## 5. Functions, Methods, Scope & Overloading
-
-A **function** is a self-contained recipe—return type, name, optional parameters, body, and optional `return` (or `void` when nothing is returned). In Java's object-oriented model, a **method** is a function bound to a class (such as `Calculator.multiply` or `Rectangle.area`) that can read and mutate object state.
-
-### Parameters, Arguments, Scope & Overloading
-* **Parameters vs. arguments:** Parameters are the declared input slots; arguments are the concrete values passed at the call site (e.g., `greet("Alice", 30)`).
-* **Scope:** **Local scope** confines identifiers to a method or block; **static/class scope** ties members to the class so they are shared across instances.
-* **Method overloading:** Same method name, distinct parameter lists—resolved by argument types at call time (e.g., `Display.show(int)` vs. `Display.show(String)`).
-
-```java
-public class Display {
-    public void show(int value) {
-        System.out.println(value);
-    }
-
-    public void show(String text) {
-        System.out.println(text);
-    }
-}
-```
-
----
-
-## 6. The Necessity of Exception Handling: Why Programs Cannot Assume Perfection
-
-Without exception handling, a single unexpected input, missing file, dropped database connection, or division by zero terminates the entire JVM thread abruptly—leaving users with raw stack traces and systems with leaked file handles or half-written state.
-
-### Why Exception Handling Is Essential
-1. **Graceful Degradation Instead of Crashing:** Programs catch failures, report clear diagnostics, and either retry, fall back, or shut down cleanly.
-2. **Separation of Normal Logic from Error Logic:** Instead of cluttering every function call with fragile magic return codes (like `-1` or `null`), `try`/`catch` separates the *happy path* from the *recovery path*.
-3. **Resource Safety:** Prevents leaked OS file descriptors, sockets, and JDBC/MySQL database locks when something fails mid-operation.
-4. **Clear Failure Contracts:** Method signatures (`throws`) force callers to acknowledge real-world failure modes explicitly.
-5. **Debuggability & Auditability:** Preserves stack traces and failure context so root causes can be isolated rapidly.
-
-> **Greek Philosophy Lens — Stoic *Praemeditatio Malorum*:** The Stoics rehearsed adversity *before* it arrived. Exception handling is the software equivalent—deciding calmly in advance how your system will respond when files vanish or networks break.
-
----
-
-## 7. Types of Errors & Exceptions in Depth (With Hierarchy Chart)
-
-Every throwable condition in Java descends from `java.lang.Throwable`, which splits into two fundamentally different branches: **`Error`** and **`Exception`**.
+### What It Is & How It Works Under the Hood
+Loops repeat a block while a continuation rule holds, while jump statements alter iteration boundaries:
+- **`for` loop:** Packs initialization, condition, and update into one header—ideal when iteration count or index bounds are known.
+- **Enhanced `for-each` loop:** Iterates cleanly over arrays and `Iterable` collections without manual index plumbing.
+- **`while` loop:** Pre-test loop; evaluates the condition **before** entering, so it can execute **0 times**.
+- **`do-while` loop:** Post-test loop; evaluates the condition **after** the body, guaranteeing **at least 1 execution**.
+- **Nested loops:** Pair outer and inner loops for grids, matrices, or tables.
+- **`break` & `continue`:** `break` exits the enclosing loop immediately; `continue` skips the rest of the current pass and advances to the next iteration.
 
 ```mermaid
 flowchart TD
-    T["java.lang.Throwable"] --> E["java.lang.Error\n(Serious JVM / System Failures)"]
-    T --> X["java.lang.Exception\n(Recoverable Application Failures)"]
-
-    E --> OOM["OutOfMemoryError"]
-    E --> SOF["StackOverflowError"]
-    E --> VME["VirtualMachineError / LinkageError"]
-
-    X --> CHK["Checked Exceptions\n(Compile-Time Verified)"]
-    X --> RT["RuntimeException\n(Unchecked / Runtime)"]
-
-    CHK --> IO["IOException"]
-    IO --> FNF["FileNotFoundException"]
-    CHK --> SQL["SQLException"]
-    CHK --> CNF["ClassNotFoundException"]
-
-    RT --> NPE["NullPointerException"]
-    RT --> AE["ArithmeticException"]
-    RT --> AIOOB["ArrayIndexOutOfBoundsException"]
-    RT --> IAE["IllegalArgumentException"]
-    IAE --> NFE["NumberFormatException"]
+    A["Loop Entry"] --> B{"Pre-test? (for / while / for-each)"}
+    B -- "Yes" --> C{"Condition true?"}
+    C -- "No" --> Z["Exit Loop"]
+    C -- "Yes" --> D["Execute Body"]
+    B -- "No (do-while)" --> D
+    D --> E{"break or continue?"}
+    E -- "break" --> Z
+    E -- "continue" --> F["Update / Next Element"]
+    E -- "none" --> F
+    F --> C
 ```
 
-### Deep Comparison: `Error` vs. `Exception`
+### Simple Example & Explanation
+```java
+String[] languages = {"Java", "Python", "C++"};
+for (String lang : languages) {
+    System.out.println(lang);
+}
+int count = 0;
+do {
+    count++;
+} while (count < 1);
+```
+The `for-each` loop reads each element of `languages` in order; the `do-while` loop increments `count` from `0` to `1` once before checking `count < 1`.
+
+### Comparison Matrix: Loop & Jump Constructs
+
+| Construct | Evaluation Timing | Minimum Runs | Best Workload | Primary Failure Mode / Gotcha |
+| :--- | :--- | :--- | :--- | :--- |
+| `for` | Pre-test | `0` | Fixed counts, index math | Off-by-one (`<=` vs `<`) |
+| Enhanced `for-each` | Pre-test | `0` | Reading every item | No index; reassigning loop var doesn't mutate array |
+| `while` | Pre-test | `0` | Event/state-driven polling | Infinite loop if state never changes |
+| `do-while` | Post-test | `1` | Prompts, menus, initial read | Extra execution on invalid initial state |
+| `break` | Mid-loop jump | N/A | Early search termination | Obscured exit paths in long blocks |
+| `continue` | Mid-loop jump | N/A | Filtering specific passes | Skipping counter updates in `while` |
+
+> **Fun Fact:** Half of all "database outages" reported during junior on-call shifts turn out to be a `while` loop whose termination variable was quietly renamed in a refactor.
+
+> **How to Remember:** **`for` counts, `for-each` reads, `while` checks first, `do-while` acts once.**
+
+---
+
+## Strings: Necklaces of Immutable Beads
+
+### What It Is & How It Works Under the Hood
+A `String` is an ordered sequence of characters—including spaces and punctuation (`"Hello, World!"` has length 13)—that is **immutable** in Java. Operations like `substring`, `replace`, `trim`, `toUpperCase`, or concatenation return new string values rather than mutating the original characters in place.
+
+### Simple Example & Explanation
+```java
+String raw = "  apple,banana,cherry  ";
+String[] parts = raw.trim().split(",");
+String summary = String.join(" | ", parts).toUpperCase();
+boolean sameText = "Hello".equals("Hello");
+```
+`trim()` strips outer whitespace, `split(",")` produces a 3-element array, `String.join` builds a new uppercase string without altering `raw`, and `equals` compares character content (unlike `==`, which checks reference identity).
+
+### Trade-Offs, Failure Modes & Gotchas
+Immutability makes strings safe to share across threads and map keys, but repeated `+=` concatenation in tight loops allocates excess objects; prefer `StringBuilder` or `String.join` for heavy assembly. Always use `equals` / `equalsIgnoreCase` for value comparison.
+
+> **Fun Fact:** Comparing two `String`s with `==` is like checking whether two twin-engine planes share the exact same fuselage instead of asking if they're flying to Lisbon.
+
+> **How to Remember:** **Beads are locked on the wire; content uses `equals`, never `==`.**
+
+---
+
+## Packages & Imports: The Record Office of Namespaces
+
+### What It Is & How It Works Under the Hood
+Packages organize related classes and interfaces into hierarchical namespaces (conventionally using reverse domain names), prevent naming collisions, and frame package-level visibility. Imports bring external types into a compilation unit so callers need not spell out full qualified names repeatedly.
+
+### Simple Example & Explanation
+```java
+package com.example.io;
+
+import java.io.File;
+import java.time.LocalDate;
+import java.util.ArrayList;
+
+public class ArchiveNote {
+    LocalDate today = LocalDate.now();
+    File target = new File("notes.txt");
+    ArrayList<String> tags = new ArrayList<>();
+}
+```
+The `package` declaration anchors `ArchiveNote` in `com.example.io`, while explicit `import` statements bind `LocalDate`, `File`, and `ArrayList` into scope.
+
+### Standard Packages & Failure Modes
+Key packages highlighted in the source include `java.lang` (auto-imported: `String`, `Math`, `System`), `java.util` (`ArrayList`, `HashMap`, `Date`), `java.io` (`File`, `InputStream`, `OutputStream`, `BufferedReader`), `java.net` (`Socket`, `URL`), `java.sql` (`Connection`, `Statement`), and `java.time` (`LocalDate`, `LocalTime`). Avoid wildcard bloat and unused imports that hide real dependencies.
+
+> **Fun Fact:** Reverse-domain package names (`com.example.*`) are the closest thing Java has to Latin binomial nomenclature for code.
+
+> **How to Remember:** **Packages are labeled drawers; imports are the clerk's bookmarks.**
+
+---
+
+## Functions, Methods, Scope & Overloading
+
+### What It Is & How It Works Under the Hood
+A **function** is a reusable unit of computation with a name, parameters, return type (or `void`), and body; a **method** is a function belonging to a class that can interact with instance or `static` state. **Parameters** are formal inputs in the declaration; **arguments** are concrete values passed at the call site. **Local scope** restricts variables to a block/method, whereas **`static` scope** shares a member across the class. **Method overloading** defines multiple methods with the same name and distinct parameter lists.
+
+### Simple Example & Explanation
+```java
+public class Printer {
+    static int printedCount = 0;
+    public void show(int value) { printedCount++; System.out.println(value); }
+    public void show(String text) { printedCount++; System.out.println(text); }
+}
+```
+Calling `show(42)` binds to the `int` overload and increments `printedCount`; calling `show("ok")` binds to the `String` overload without colliding.
+
+### Trade-Offs & Gotchas
+Overloading improves ergonomics when semantics match, but ambiguous conversions (e.g., `null` or widening casts) can surprise readers. Keep overloads cohesive rather than hiding unrelated behaviors under one name.
+
+> **Fun Fact:** Overloading a method name for five totally unrelated tasks is how a clean API quietly turns into a Swiss Army knife with no corkscrew.
+
+> **How to Remember:** **Same verb, distinct signatures; `static` lives on the class, locals die with the frame.**
+
+---
+
+## The Necessity of Exception Handling: Why Programs Cannot Assume Perfection
+
+### What It Is & How It Works Under the Hood
+Exception handling separates normal execution from abnormal failure signals so a missing file, bad input, or broken connection does not silently corrupt data or crash a thread without context. Instead of scattering sentinel error codes (`-1`, `null`) everywhere, the JVM unwinds the call stack to a matching handler—or reports a structured stack trace.
+
+### Simple Example & Explanation
+```java
+try {
+    int ratio = 10 / 0;
+} catch (ArithmeticException ex) {
+    System.out.println("Cannot divide by zero: " + ex.getMessage());
+}
+```
+Division by zero throws `ArithmeticException` inside `try`, skips remaining `try` lines, transfers control to `catch`, and keeps the surrounding program alive.
+
+### When to Choose, When to Avoid & Adjacent Layers
+Use exceptions for genuine exceptional conditions and boundary failures—never for routine control flow like normal loop termination. Across layers, repositories translate driver errors, services enforce invariants, and controllers map failures to user-safe responses.
+
+> **Fun Fact:** Returning `-1` for "error" works great right up until someone asks whether `-1` means "file missing" or "temperature is minus one degree in Helsinki."
+
+> **How to Remember:** **Happy path in `try`; recovery and diagnostics in `catch`.**
+
+---
+
+## Types of Errors & Exceptions in Depth (With Hierarchy Chart)
+
+### What It Is & How It Works Under the Hood
+At the root of Java's failure model sits `java.lang.Throwable`, splitting into **`Error`** (severe JVM or environment failures such as `OutOfMemoryError` or `StackOverflowError`) and **`Exception`** (conditions applications can anticipate, report, or recover from).
+
+```text
+java.lang.Throwable
+├── java.lang.Error               (JVM / environment failures; do not catch in app logic)
+│   ├── OutOfMemoryError
+│   ├── StackOverflowError
+│   └── LinkageError / VirtualMachineError
+└── java.lang.Exception           (Application-level failures)
+    ├── Checked Exceptions        (IOException, FileNotFoundException, SQLException, ClassNotFoundException)
+    └── RuntimeException          (Unchecked: NullPointerException, ArithmeticException, ArrayIndexOutOfBoundsException, IllegalArgumentException)
+```
+
+### Simple Example & Explanation
+```java
+String name = null;
+try {
+    int len = name.length();
+} catch (NullPointerException ex) {
+    System.out.println("Missing value: " + ex.getClass().getSimpleName());
+}
+```
+Dereferencing `name` raises an unchecked `NullPointerException`, which the `catch` block intercepts to log the failure cleanly.
+
+### Comparison Matrix: `Error` vs. `Exception`
 
 | Dimension | `Error` | `Exception` |
 | :--- | :--- | :--- |
-| **Root Class** | `java.lang.Error` | `java.lang.Exception` |
-| **Nature** | Severe JVM or environment breakdown | Condition a reasonable application can anticipate & handle |
-| **Recoverable?** | **No** (generally outside programmer control) | **Yes** (retry, fallback, user feedback, cleanup) |
-| **Compiler Check** | Unchecked | Checked *or* Unchecked (`RuntimeException`) |
-| **Examples** | `OutOfMemoryError`, `StackOverflowError`, library incompatibilities | `IOException`, `SQLException`, `NullPointerException`, `ArithmeticException` |
-| **Best Practice** | **Do not catch** in normal app logic | Catch specifically, log cleanly, recover or propagate |
+| Root Class | `java.lang.Error` | `java.lang.Exception` |
+| Typical Cause | Heap exhaustion, infinite recursion, runtime linkage | Missing files, SQL faults, `null` dereference, bad math |
+| Recoverability | Generally unrecoverable in-process | Often recoverable (retry, fallback, user prompt) |
+| App Handling Rule | Let observability/supervisor handle it | Catch specifically; preserve context |
 
-### Common Concrete Examples
-* **`Error`:** Exhausted heap memory (`OutOfMemoryError`), infinite recursion (`StackOverflowError`), incompatible runtime libraries.
-* **Checked `Exception`:** Missing file (`FileNotFoundException`), disk/network stream failure (`IOException`), database query failure (`SQLException`), missing dynamically loaded class (`ClassNotFoundException`).
-* **Unchecked `RuntimeException`:** Calling a method on `null` (`NullPointerException`), dividing by zero (`ArithmeticException`), reading past array bounds (`ArrayIndexOutOfBoundsException`), passing bad arguments (`IllegalArgumentException` / `NumberFormatException`).
+> **Fun Fact:** Catching `Throwable` in a random helper method is like putting a bucket under a ceiling leak and calling the roof "fixed."
+
+> **How to Remember:** **`Error` = the building shakes; `Exception` = a door is locked.**
 
 ---
 
-## 8. Checked vs. Unchecked Exceptions: Compile-Time Contracts vs. Runtime Alarms
+## Checked vs. Unchecked Exceptions: Compile-Time Contracts vs. Runtime Alarms
 
-### Checked Exceptions (Compile-Time Verified)
-* **What they are:** Direct subclasses of `Exception` (excluding `RuntimeException`).
-* **Compiler rule:** You **must** either handle them with `try-catch` or declare them with `throws` in the method signature—otherwise the code will **not compile**.
-* **When to use them:** External, recoverable failure modes outside pure logic control—reading files, querying databases, opening network sockets.
-* **Benefits:** Compile-time safety, explicit API contracts, encourages defensive programming.
-* **Trade-off:** Can add signature clutter (`throws`) if propagated unnecessarily across many layers.
+### What It Is & How It Works Under the Hood
+- **Checked exceptions** (subclasses of `Exception` outside `RuntimeException`) require explicit handling (`try-catch`) or declaration (`throws`) at compile time.
+- **Unchecked exceptions** (`RuntimeException` subclasses) are not enforced by `javac` and typically signal bugs, violated preconditions, or invalid inputs at runtime.
 
-### Unchecked / Runtime Exceptions (Not Compile-Time Checked)
-* **What they are:** Subclasses of `RuntimeException`.
-* **Compiler rule:** Optional to catch or declare. They surface only while the program is running.
-* **When to use them:** Programming bugs, violated preconditions, or invalid API usage—such as `NullPointerException`, `ArrayIndexOutOfBoundsException`, or `ArithmeticException`.
-* **Benefits:** Clean, concise method signatures, zero mandatory boilerplate, clear bug signals during development.
-* **Trade-off:** If inputs are never validated, failures slip through to runtime silently until a crash hits users.
-
-| Dimension | Checked Exceptions | Unchecked (`RuntimeException`) |
-| :--- | :--- | :--- |
-| **Checked When?** | Compile time (`javac`) | Runtime (JVM execution) |
-| **Mandatory Handling?** | Yes (`try-catch` or `throws`) | No |
-| **Root Cause** | External world (files, DB, network) | Code bugs, bad inputs, logic errors |
-| **Examples** | `IOException`, `FileNotFoundException`, `SQLException`, `ClassNotFoundException` | `NullPointerException`, `ArithmeticException`, `ArrayIndexOutOfBoundsException`, `IllegalArgumentException` |
-| **Mental Model** | **Contracts** for an unpredictable world | **Alarms** for preventable bugs |
-
----
-
-## 9. Handling Exceptions With `throw` and `throws` (Plus Multiple `catch`)
-
-Java gives you two distinct keywords—often confused by beginners—to create and communicate exceptions: **`throw`** and **`throws`**.
-
-### `throw` vs. `throws` Comparison Matrix
-
-| Feature | `throw` | `throws` |
-| :--- | :--- | :--- |
-| **Purpose** | **Explicitly triggers** an exception instance right now | **Declares** that a method *might* pass an exception to its caller |
-| **Placement** | Inside a **method body** | In the **method signature** |
-| **Follows With** | An exception **object** (`new IllegalArgumentException(...)`) | One or more exception **class names** (`IOException, SQLException`) |
-| **Count** | Throws **one** exception at a time | Can declare **multiple** exception types separated by commas |
-
-### Example Using Both `throw` and `throws` Together
+### Simple Example & Explanation
 ```java
-import java.io.IOException;
-
-public class FileReaderService {
-    // 'throws' declares the failure contract to the caller
-    public void readConfig(String path) throws IOException {
-        if (path == null || path.isBlank()) {
-            // 'throw' immediately raises a specific exception object
-            throw new IllegalArgumentException("Config path cannot be empty.");
-        }
-        if (!path.endsWith(".conf")) {
-            throw new IOException("Unsupported config file: " + path);
-        }
-        System.out.println("Reading config from " + path);
-    }
-
-    public static void main(String[] args) {
-        FileReaderService service = new FileReaderService();
-        try {
-            service.readConfig("app.txt");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Input error: " + e.getMessage());
-        } catch (IOException e) {
-            System.out.println("I/O error: " + e.getMessage());
-        }
-    }
+static int parsePositive(String raw) {
+    int n = Integer.parseInt(raw); // unchecked NumberFormatException if non-numeric
+    if (n <= 0) throw new IllegalArgumentException("Must be positive");
+    return n;
 }
 ```
+Invalid text or non-positive numbers surface as unchecked runtime exceptions without forcing every caller to clutter signatures with `throws`.
 
-### Multiple `catch` Blocks & Multi-Catch Syntax
-When a single `try` block can fail in distinct ways—such as parsing user input (`NumberFormatException`) or indexing an array (`ArrayIndexOutOfBoundsException`)—stack multiple `catch` blocks from **most specific to most general** (putting `Exception` first would fail to compile). If two unrelated exceptions share identical recovery logic, you can also combine them with `catch (IOException | SQLException e)`.
+### Comparison Matrix: Checked vs. Unchecked
+
+| Criterion | Checked Exceptions | Unchecked (`RuntimeException`) |
+| :--- | :--- | :--- |
+| Enforcement | Compile time | Runtime |
+| Caller Burden | Explicit `try-catch` or `throws` | Optional |
+| Best Fit | External I/O, DB, network contracts | Logic bugs, invalid arguments, bounds/null checks |
+| Main Risk | Signature noise if over-propagated | Silent crashes if inputs go unvalidated |
+
+> **Fun Fact:** Checked exceptions are the compiler's way of handing you a clipboard and saying, *"Sign here acknowledging the disk might vanish."*
+
+> **How to Remember:** **Checked = external contract; Unchecked = internal alarm.**
 
 ---
 
-## 10. The `finally` Block & `try-with-resources`: Guaranteed Cleanup Without Traps
+## Handling Exceptions With `throw` and `throws` (Plus Multiple `catch`)
 
-The `try-catch-finally` triad separates speculative work (`try`), targeted recovery (`catch`), and unconditional teardown (`finally`)—such as closing files or releasing MySQL connections to prevent leaks and locks.
+### What It Is & How It Works Under the Hood
+- **`throw`** raises a concrete exception instance inside a method body.
+- **`throws`** declares in a method signature that one or more exception types may propagate to callers.
+- **Multiple `catch` blocks** match handlers in order from **most specific to most general**; multi-catch (`catch (IOException | SQLException e)`) deduplicates identical recovery paths.
+
+### Simple Example & Explanation
+```java
+static void validateAge(int age) throws IllegalArgumentException {
+    if (age < 0) throw new IllegalArgumentException("Age cannot be negative");
+}
+try {
+    validateAge(-1);
+} catch (IllegalArgumentException e) {
+    System.out.println(e.getMessage());
+}
+```
+`validateAge` uses `throw` to create the exception and `throws` to document the contract; the caller catches it and prints the message.
+
+### Comparison Matrix: `throw` vs. `throws`
+
+| Aspect | `throw` | `throws` |
+| :--- | :--- | :--- |
+| Location | Inside method body | Method signature |
+| Operand | Exception object (`new ...`) | Exception class name(s) |
+| Count | One instance per statement | Comma-separated list of types |
+| Effect | Immediately starts stack unwinding | Declares propagation contract |
+
+> **Fun Fact:** Confusing `throw` and `throws` is a rite of passage—right up there with spelling `receive` correctly on the first try.
+
+> **How to Remember:** **`throw` fires the flare; `throws` warns the caller.**
+
+---
+
+## The `finally` Block & `try-with-resources`: Guaranteed Cleanup Without Traps
+
+### What It Is & How It Works Under the Hood
+`finally` executes after `try`/`catch`—whether or not an exception occurred—to release resources such as files or database connections (barring JVM crashes or `System.exit`). **Java `try-with-resources`** automates closing any `AutoCloseable` resource declared in the `try (...)` header.
 
 ```mermaid
 sequenceDiagram
-    participant TRY as try Block
-    participant CATCH as catch Block
-    participant FIN as finally Block
-    TRY->>CATCH: Exception thrown (e.g., / by 0)
-    CATCH->>FIN: Handle & log error
-    FIN-->>TRY: Always executes (unless JVM crashes/exits)
+    participant T as try / try-with-resources
+    participant C as catch
+    participant F as finally / AutoClose
+    T->>C: Exception thrown
+    C->>F: Log & recover
+    F-->>T: Close resource & release lock
 ```
 
-### Correct vs. Incorrect Usage
-* **Correct:** Closing file handles, releasing JDBC connections, logging final teardown state.
-* **Trap 1 — Swallowed/overridden exceptions:** An unhandled exception inside `finally` can mask the original `try`/`catch` failure, making root-cause debugging miserable.
-* **Trap 2 — `return` inside `finally`:** Overrides `return` statements in `try` and `catch` (e.g., returning `3` even when `try` returns `1` and `catch` returns `2`).
-* **Trap 3 — Myth of non-execution:** Beginners sometimes assume `finally` skips when an exception occurs; in reality, it runs whether or not an exception was thrown, short of crash or forcible termination (`System.exit(...)`).
-
-### Modern Best Practice: `try-with-resources`
-Since Java 7, any resource implementing `AutoCloseable` (like `Scanner`, `BufferedReader`, or JDBC `Connection`) should be opened inside `try (...)` so Java closes it automatically—even if an exception occurs—without risking hidden errors in a manual `finally` block:
-
+### Simple Example & Explanation
 ```java
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.Scanner;
-
-public class SafeFileReader {
-    public static void main(String[] args) {
-        try (Scanner scanner = new Scanner(new File("notes.txt"))) {
-            while (scanner.hasNextLine()) {
-                System.out.println(scanner.nextLine());
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("File missing: " + e.getMessage());
-        }
-    }
+try (java.util.Scanner sc = new java.util.Scanner("hello\nworld")) {
+    System.out.println(sc.nextLine());
 }
 ```
+`Scanner` closes automatically when control exits the `try` block, avoiding manual `finally` boilerplate and reducing leaked handles.
 
-> **Greek Philosophy Lens — Stoic *Prohairesis*:** You cannot always control whether a connection drops, but you control whether your resource cleanup executes without resentment.
+### Traps & Gotchas
+- **Overridden returns / masked failures:** Returning from `finally` or throwing inside `finally` can swallow the original exception or replace a `try`/`catch` return value.
+- **Resource leaks:** Always prefer `try-with-resources` for `AutoCloseable` streams and connections.
+
+> **Fun Fact:** A `return` inside a `finally` block is like a plot twist that erases the entire first two acts of the movie.
+
+> **How to Remember:** **Let `try-with-resources` close the door; never hide a `return` in `finally`.**
 
 ---
 
-## 11. Creating and Implementing Your Own Custom Exception Class
+## Creating and Implementing Your Own Custom Exception Class
 
-Built-in exceptions describe generic failures (`IOException`, `IllegalArgumentException`), but domain code often speaks a sharper language—such as `InsufficientFundsException` or `InvalidAgeException`.
+### What It Is & How It Works Under the Hood
+Custom exceptions extend `Exception` (checked) or `RuntimeException` (unchecked) and forward messages/causes via constructors (`super(message)` or `super(message, cause)`). They encode domain invariants directly into the type system.
 
-### Steps to Create a Custom Exception
-1. **Choose the parent class:**
-   * Extend **`Exception`** to make a **checked** custom exception (callers must handle or declare it).
-   * Extend **`RuntimeException`** to make an **unchecked** custom exception (optional handling).
-2. **Add constructors** that forward a descriptive message (and optional root cause `Throwable`) to `super(...)`.
-3. **Throw it** in business logic with `throw new YourCustomException("...")`.
-4. **Declare & handle it** with `throws` and `try-catch`.
-
-### Complete Example: `InsufficientFundsException`
+### Simple Example & Explanation
 ```java
-// 1. Custom checked exception
 class InsufficientFundsException extends Exception {
-    public InsufficientFundsException(String message) {
-        super(message);
-    }
-
-    public InsufficientFundsException(String message, Throwable cause) {
-        super(message, cause);
-    }
+    InsufficientFundsException(String msg) { super(msg); }
 }
-
-// 2. Domain class using 'throws' and 'throw'
-class BankAccount {
-    private double balance;
-
-    public BankAccount(double initialBalance) {
-        this.balance = initialBalance;
-    }
-
-    public void withdraw(double amount) throws InsufficientFundsException {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Withdrawal amount must be positive.");
-        }
-        if (amount > balance) {
-            throw new InsufficientFundsException(
-                "Requested " + amount + ", but available balance is " + balance
-            );
-        }
-        balance -= amount;
-        System.out.println("Withdrew " + amount + ". Remaining balance: " + balance);
-    }
-}
-
-// 3. Caller handling the custom exception
-public class BankApp {
-    public static void main(String[] args) {
-        BankAccount account = new BankAccount(500.0);
-        try {
-            account.withdraw(750.0);
-        } catch (InsufficientFundsException e) {
-            System.out.println("Transaction declined: " + e.getMessage());
-        }
-    }
+static void withdraw(double balance, double amount) throws InsufficientFundsException {
+    if (amount > balance) throw new InsufficientFundsException("Balance too low");
 }
 ```
+When `amount` exceeds `balance`, `withdraw` raises `InsufficientFundsException`, letting callers distinguish insufficient funds from generic I/O or parsing failures.
 
-> **Key Insight:** A good custom exception turns a cryptic stack trace into a sentence your domain team immediately understands.
+### When to Choose, When to Avoid & Adjacent Layers
+Create custom exceptions when callers must handle or translate a distinct domain failure; avoid creating a new exception class for every minor validation line when standard types already suffice.
+
+> **Fun Fact:** Naming an exception `InvalidStateException` tells you *what* broke; naming it `InsufficientFundsException` tells you *why* the invoice bounced.
+
+> **How to Remember:** **Extend `Exception` for contracts, `RuntimeException` for bugs; always pass the message up.**
 
 ---
 
-## 12. Quick-Refresh Cheat Sheet
+## Quick-Refresh Cheat Sheet
 
 | Concept | Modern Tech / Syntax | Philosophical Anchor | One-Line Memory Hook |
 | :--- | :--- | :--- | :--- |
-| **Conditionals** | `if`, `else-if`, `switch` + `default` | Socratic Questioning | Ask the sharpest question first; always keep a fallback. |
-| **Loops** | `for`, `for-each`, `while`, `do-while` | Measured Rhythm | `for` counts, `for-each` reads, `while` waits, `do-while` runs once. |
-| **Flow Jumps** | `break`, `continue` | Disciplined Exit | Leave early when done; skip cleanly when irrelevant. |
-| **Strings** | `equals`, `substring`, `split`, `String.join` | Immutability | Compare content with `equals`, never `==`. |
-| **Packages & Imports** | `package`, `import`, `java.time`, `java.sql` | Civic Order | Mirror namespaces to folders; trim wildcards. |
-| **Methods & Overloading** | `void`, parameters, `show(int)` / `show(String)` | Craft Specialization | Same intent, distinct signatures. |
-| **Error vs. Exception** | `Throwable` $\rightarrow$ `Error` vs. `Exception` | Control vs. Chaos | Don't catch JVM `Error`s; recover from `Exception`s. |
-| **Checked vs. Unchecked** | `Exception` vs. `RuntimeException` | Contracts vs. Alarms | Checked = external contract; unchecked = logic bug. |
-| **`throw` vs. `throws`** | `throw new X()` vs. `void f() throws X` | Action vs. Promise | `throw` fires the flare; `throws` warns the caller. |
-| **Cleanup** | `finally`, `try-with-resources` | Stoic Composure | Never mask root causes inside `finally`; prefer `try (...)`. |
-| **Custom Exceptions** | `class MyEx extends Exception` | Named Truth | Name domain failures clearly instead of generic errors. |
+| Conditionals | `if`, `else-if`, `switch`, `default` | Socratic questioning | Ask the sharp check first; keep a fallback. |
+| Loops & Jumps | `for`, `for-each`, `while`, `do-while`, `break`, `continue` | Measured *techne* | Match loop timing to whether zero or one run is safe. |
+| Strings | `equals`, `substring`, `split`, `String.join` | Heraclitean stability | Immutable beads; compare content with `equals`. |
+| Packages & Imports | `package`, `import`, `java.time`, `java.sql` | Civic order | Folders mirror namespaces; keep imports explicit. |
+| Methods & Overloading | `void`, params, `show(int)` / `show(String)` | Craft specialization | Same intent, distinct signatures. |
+| Error vs. Exception | `Throwable` $\rightarrow$ `Error` / `Exception` | Scale of ruin | Don't catch JVM `Error`s; recover from `Exception`s. |
+| Checked vs. Unchecked | `Exception` vs. `RuntimeException` | Contracts vs. alarms | External risks get checked; logic bugs stay unchecked. |
+| `throw` & `throws` | `throw new X()`, `throws X`, multi-`catch` | Action vs. promise | `throw` raises the instance; `throws` declares the risk. |
+| Cleanup | `finally`, `try-with-resources` | Stoic composure | Automate closing; never mask failures in `finally`. |
+| Custom Exceptions | `class MyEx extends Exception` | Named truth | Give domain failures unmistakable names. |
 
----
-
-> *“A resilient system is not one where nothing ever breaks—it is one that knows how to answer when it does.”*
+Write your control flow for clarity on the sunny day, and design your exceptions so the storm still leaves an audit trail.
